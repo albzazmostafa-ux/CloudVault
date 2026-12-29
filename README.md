@@ -1,21 +1,19 @@
 # CloudVault
 
-Android / Android TV cloud-storage manager starter.
+Android project source for the CloudVault prototype.
 
-## Automatic APK build
-Every push to `main` starts GitHub Actions automatically. Uploading a project ZIP to the repository root and committing the upload also starts the build. The workflow extracts the ZIP, then runs `gradle :app:assembleDebug`.
+## Build an APK with GitHub Actions
 
-After the run:
-- Download `CloudVault-debug-apk` for the APK when the build succeeds.
-- Download `CloudVault-build-log` to inspect the complete build output, including when the build fails.
+1. Upload the contents of this ZIP to the root of your GitHub repository (keep the `.github` folder).
+2. Make sure the default branch is `main`.
+3. Open **Actions** and select **CloudVault Android APK**.
+4. Choose **Run workflow** if the build did not start automatically.
+5. Open the completed run. Under **Artifacts**, download:
+   - `CloudVault-debug-apk` for the APK.
+   - `CloudVault-build-log` for the full TXT log, including failed builds.
 
-## In-app diagnostic log
-Open **Diagnostics & error log** and tap **Download error log (.txt)**. Android will ask where to save the text file.
+The workflow installs Java 17 and Gradle 8.9 explicitly, finds the Android project root, builds `:app:assembleDebug`, verifies that an APK exists, and uploads the log even when the build fails.
 
-## Current status
-- Android and Android TV launcher support.
-- Initial four-account dashboard.
-- In-app diagnostic event log export.
-- Automatic APK build and build-log artifact upload.
+## Important scope note
 
-Cloud provider sign-in, file listing, uploads, and cross-account synchronization are not yet implemented. Those require selecting providers and configuring their OAuth/API credentials. CloudVault will not impose an artificial file-size or file-count limit, but provider quotas and API limits still apply.
+This is the current CloudVault starter application. The four cloud-account connection buttons are placeholders; actual cloud-provider authentication and file synchronization have not yet been implemented. Provider storage quotas and API limits also remain applicable.
